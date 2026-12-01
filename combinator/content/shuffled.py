@@ -31,6 +31,9 @@ from .constants import (colony_deadout_week, colony_names, content_names,
                         contenthex, treatmenthex)
 
 _LIFE_STAGES = ['eggs', 'larvae', 'pupae', 'bees_onframe']
+#: Worker-comb brood only (adult counts are not split by comb type).
+WORKER_LIFE_STAGES = ['worker_eggs', 'worker_larvae', 'worker_pupae',
+                      'bees_onframe']
 
 
 # ---------------------------------------------------------------------------
@@ -38,17 +41,20 @@ _LIFE_STAGES = ['eggs', 'larvae', 'pupae', 'bees_onframe']
 # ---------------------------------------------------------------------------
 
 def life_stage_bootstraps(df_mergedinsp: pd.DataFrame, maxweek: int = 11,
-                          n_bootstraps: int = 4000):
+                          n_bootstraps: int = 4000, stages=None):
     """Simple (flat) bootstrap of colony-week life-stage totals for DD/SH.
 
     Returns ``(medians, errors)`` indexed ``[treatment][content]``
     (treatment order DD, SH) for the first ``maxweek - 1`` weeks.
+    ``stages`` defaults to eggs, larvae, pupae and adult bees; pass
+    ``WORKER_LIFE_STAGES`` for the worker-brood variant.
     """
     hierarchy_levels: list[str] = []
+    stages = _LIFE_STAGES if stages is None else list(stages)
     medians, errors = [], []
     for treat in ['DD', 'SH']:
         t_medians, t_errors = [], []
-        for content in _LIFE_STAGES:
+        for content in stages:
             target = content
             data = df_mergedinsp[(df_mergedinsp['treatment'] == treat)
                                  & (df_mergedinsp['week'] < maxweek)]

@@ -105,8 +105,8 @@ def test_cell_specialist_share(contents):
 # Figure 5: brood failure ("control = 2,863 ± 488 ... 88.9% higher ...")
 # --------------------------------------------------------------------------
 
-def test_brood_failure_counts(contents):
-    df = shuffled.brood_outcomes(shuffled.brood_flow(contents))
+def test_brood_failure_counts(brood_outcomes):
+    df = brood_outcomes
     got = {}
     for treat in ("DD", "SH"):
         for src in ("eggs", "larvae"):
@@ -128,9 +128,8 @@ def test_brood_failure_counts(contents):
         assert round(ratio, 1) == pct
 
 
-def test_comb_specialization_shuffle_comparison(contents):
-    comb_sp = shuffled.comb_specialization_all(contents)
-    ids = np.asarray(comb_sp.comb_ids)
+def test_comb_specialization_shuffle_comparison(comb_sp_all):
+    ids = np.asarray(comb_sp_all.comb_ids)
     spec = np.isin(ids, [2, 5, 6, 7])  # non-generalist classes
     # the DD6 frame-10 comb was never built (blanked in the figure)
     dd = spec[:6].sum() - spec[4, 9]

@@ -29,9 +29,11 @@ This repository contains
 * **`combinator/content/`** — the observational analyses
   for Figures 1–5, organized into modules for seasonality, organization
   at the cell, comb, and nest levels, specialization, and the shuffling
-  experiment. [Run the observational analyses](#reproduce-the-observational-analyses)
+  experiment, plus `descriptive` for the statistics quoted in the text.
+  [Run the observational analyses](#reproduce-the-observational-analyses)
 * **`CombContent_Make.ipynb`** / **`CombContent_Analysis.ipynb`** — package-driven
-  notebooks with saved figure outputs and table checks.
+  notebooks with saved figure outputs and table checks. The analysis
+  notebook ends with the descriptive statistics quoted in the text.
 * **`tests/`** — checks for reported statistics, rebuilt table rows, and
   figure generation.
 * **`figures/analysis/`** — 20 vector PDFs covering the supported panels
@@ -204,9 +206,10 @@ for floating-point and Monte Carlo differences.
 ### Reproduction coverage
 
 The tests cover reported values including week-10 composition, cluster
-metrics, cell specialization, and brood failure. Remaining gaps include
-the segmentation step behind Figure 1B, Figure 4C, some KS p-values,
-polarization and comb-specialization statistics, and missing inputs for
+metrics, nest polarization, cell specialization, and brood failure, and
+the descriptive statistics of the original analysis notebook. Remaining
+gaps include the segmentation step behind Figure 1B, Figure 4C, some KS
+p-values, three comb-specialization percentages, and missing inputs for
 some derived tables.
 The figure-to-code map lists the validation results and gaps for each
 panel. [RESULTS.md](RESULTS.md)

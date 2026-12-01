@@ -13,7 +13,8 @@ from combinator.content import (celllevel, comblevel, nestlevel,
 def test_package_imports():
     for mod in (content.constants, content.data, content.util, content.make,
                 content.seasonality, content.celllevel, content.comblevel,
-                content.nestlevel, content.specialization, content.shuffled):
+                content.nestlevel, content.specialization, content.shuffled,
+                content.descriptive):
         assert mod is not None
 
 

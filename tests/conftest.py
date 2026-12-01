@@ -32,6 +32,20 @@ def px_to_cm(masks):
     return data.px_to_cm(masks["ContentsCrop"])
 
 
+@pytest.fixture(scope="session")
+def comb_sp_all(contents):
+    """Comb specialization of all 12 colonies (control-derived thresholds)."""
+    from combinator.content import shuffled
+    return shuffled.comb_specialization_all(contents)
+
+
+@pytest.fixture(scope="session")
+def brood_outcomes(contents):
+    """Week-to-week egg/larva fates with failed progressions labelled."""
+    from combinator.content import shuffled
+    return shuffled.brood_outcomes(shuffled.brood_flow(contents))
+
+
 @pytest.fixture(autouse=True)
 def seeded():
     """Fix the global numpy stream so bootstrap smoke tests are stable."""

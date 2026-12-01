@@ -287,6 +287,10 @@ def cluster_metric_stats(df_nearestdist: pd.DataFrame, treatment: str = 'DD',
     0.145"), after week 4 ("0.785 ± 0.146"), and the Monte-Carlo
     significance counts ("p < 0.05 for 7,746 of 7,765 observations";
     nest table: "644 of 644", "0.849 ± 0.097").
+
+    ``after_week4`` here is weeks 5–10 (0.784 ± 0.147).  The published
+    0.785 ± 0.146 comes from the original notebook's own filter, which
+    ``descriptive.cluster_metric_summary`` reproduces.
     """
     first10 = df_nearestdist[(df_nearestdist['treatment'] == treatment)
                              & (df_nearestdist['week'] < 11)]
