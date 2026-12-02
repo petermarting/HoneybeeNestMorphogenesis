@@ -254,7 +254,7 @@ def nearest_neighbour_table(ContentsCrop: np.ndarray, thres: int = 10,
     df_sum = pd.DataFrame(df.groupby(
         ['colony', 'treatment', 'week', 'frame', 'side']).apply(
             _weighted_average, 'dispersion_metric', 'count')).reset_index()
-    df_sum.rename(columns={0: 'dispersion_metric'}, inplace=True)
+    df_sum = df_sum.rename(columns={0: 'dispersion_metric'})
 
     return _add_trueweek(df), _add_trueweek(df_sum)
 
@@ -327,5 +327,5 @@ def nest_nearest_neighbour_table(ContentsCrop: np.ndarray,
     df_sum = pd.DataFrame(df.groupby(
         ['colony', 'treatment', 'week']).apply(
             _weighted_average, 'dispersion_metric', 'count')).reset_index()
-    df_sum.rename(columns={0: 'dispersion_metric'}, inplace=True)
+    df_sum = df_sum.rename(columns={0: 'dispersion_metric'})
     return df, df_sum

@@ -54,7 +54,7 @@ values. “Exact” means the values agree at the precision shown in the paper.
 ### Figure 1 (week 10, mean ± SD over 6 control colonies)
 
 The original notebook computes these as mean ± sample SD. For six colonies
-the t-based 95% CI half-width is 0.999 × SD, so the two readings give the
+the t-based 95% CI half-width is 1.049 × SD, so the two readings give the
 same numbers.
 
 | Paper | Recomputed | Status |
@@ -121,11 +121,11 @@ and the same cells then print 92.1% ± 6.7% and 54.0% ± 9.5%.
 |---|---|---|
 | control eggs 1,825 ± 162; larvae 5,109 ± 404; pupae 10,133 ± 1,259; adults 13,816 ± 1,120 | bootstrap medians 1,827 / 5,105 / 10,122 / 13,805 | within quoted CIs |
 | shuffled eggs 2,517 ± 167; larvae 5,831 ± 471; pupae 10,992 ± 1,397; adults 13,806 ± 1,033 | bootstrap medians 2,518 / 5,819 / 10,978 / 13,800 | within quoted CIs |
-| egg difference 686.1 ± 510 | about 684 more eggs in shuffled nests, 95% interval about 145 to 1,214 (comparative bootstrap; varies slightly between runs) | reproduced within bootstrap jitter |
+| egg difference 686.1 ± 510 | about 691 more eggs in shuffled nests, 95% interval about 138 to 1,191 (comparative bootstrap; varies slightly between runs) | reproduced within bootstrap jitter |
 | failed eggs: control 2,863 ± 488, shuffled 5,407 ± 1,966 | 2,862.7 ± 488.4 / 5,407.0 ± 1,965.6 | exact |
 | failed larvae: control 7,260 ± 1,003, shuffled 8,225 ± 2,256 | 7,260.2 ± 1,003.3 / 8,224.5 ± 2,255.9 | exact (8,224.5 → 8,225) |
 | 88.9% higher egg failure, 13.3% higher larval failure | 88.9% / 13.3% | exact |
-| fluctuation 32.7% ± 3.1% vs 46.9% ± 1.2%; difference 14% ± 5.1% | medians 32.7 / 47.0; difference about 14.1, 95% interval about 8.5 to 19.1 (comparative bootstrap; varies slightly between runs) | reproduced within bootstrap jitter |
+| fluctuation 32.7% ± 3.1% vs 46.9% ± 1.2%; difference 14% ± 5.1% | medians 32.7 / 47.0; difference about 14.1, 95% interval about 8.6 to 19.2 (comparative bootstrap; varies slightly between runs) | reproduced within bootstrap jitter |
 | 55.9% fewer specialized combs (shuffled) | 34 → 15 specialists = 55.9% | exact (see note) |
 
 **Note on the failure counts:** the paper's absolute numbers are the
