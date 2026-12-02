@@ -13,13 +13,10 @@ import pytest
 from combinator.content import celllevel, make, seasonality, shuffled, specialization
 from conftest import assert_stats
 
-T95 = 2.4469  # t(5, 0.975): 95% CI factor over n=6 colonies
-
-
-def mci(vals):
-    """Mean ± 95% CI (t-based, n=6) — the paper's colony-level summary."""
+def mean_sd(vals):
+    """Mean ± sample SD over colonies — the paper's colony-level summary."""
     vals = np.asarray(vals, dtype=float)
-    return vals.mean(), vals.std(ddof=1) / np.sqrt(len(vals)) * T95
+    return vals.mean(), vals.std(ddof=1)
 
 
 # --------------------------------------------------------------------------
@@ -30,7 +27,7 @@ def test_seasonality_week10_paper_numbers(tabs):
     w = seasonality.weekly_summary(tabs["df_mergedinsp"])
     w = w[w.true_week == 10].copy()
     w["nectar_honey"] = w["nectar"] + w["honey"]
-    for vals, mean, ci in [
+    for vals, mean, sd in [
         (w.allbrood / w.totalcomb, 0.327, 0.077),
         (w.pollen / w.totalcomb, 0.085, 0.055),
         (w.nectar_honey / w.totalcomb, 0.145, 0.032),
@@ -38,9 +35,9 @@ def test_seasonality_week10_paper_numbers(tabs):
         (w.totaldronecomb / (w.totalworkercomb + w.totaldronecomb),
          0.117, 0.048),
     ]:
-        obs = mci(vals)
+        obs = mean_sd(vals)
         assert abs(obs[0] - mean) <= 0.0015, (mean, obs)
-        assert abs(obs[1] - ci) <= 0.0015, (ci, obs)
+        assert abs(obs[1] - sd) <= 0.0015, (sd, obs)
 
 
 # --------------------------------------------------------------------------

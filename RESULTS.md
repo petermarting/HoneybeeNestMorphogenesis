@@ -53,9 +53,7 @@ values. “Exact” means the values agree at the precision shown in the paper.
 
 ### Figure 1 (week 10, mean ± SD over 6 control colonies)
 
-The original notebook computes these as mean ± sample SD. For six colonies
-the t-based 95% CI half-width is 1.049 × SD, so the two readings give the
-same numbers.
+The original notebook computes these as mean ± sample SD.
 
 | Paper | Recomputed | Status |
 |---|---|---|
