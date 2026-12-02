@@ -62,19 +62,26 @@ The original notebook computes these as mean ± sample SD.
 | nectar & honey 14.5% ± 3.2% | 0.145 ± 0.032 | exact |
 | empty 44.3% ± 8.5% | 0.443 ± 0.085 | exact |
 | drone comb 11.7% ± 4.8% | 0.117 ± 0.048 | exact |
+| fall flow: drone cells "not used for brood or pollen" | 366 brood and 453 pollen cells in 192,618 drone-cell observations (0.19%, 0.24%; control colonies, week 23 onwards) | near zero, not zero |
 
-### Figure 2 (cluster metric, control colonies)
+### Figure 2 (cell-level organization, control colonies)
 
 | Paper | Recomputed | Status |
 |---|---|---|
 | 0.803 ± 0.145 (first 10 wk) | 0.803 ± 0.145 | exact |
 | honey 0.959 ± 0.066 | 0.959 ± 0.066 | exact |
 | week 1 0.912 ± 0.077 | 0.912 ± 0.077 | exact |
+| week 1 vs week 4, Bonferroni p < 0.0001 | 1.3e-16 (pairwise weekly comparison) | consistent |
 | week 4 0.801 ± 0.145 | 0.801 ± 0.144 (SD 0.1445) | exact up to rounding of the SD |
 | after week 4 0.785 ± 0.146 | 0.785 ± 0.146 with the original notebook's filter; 0.766 ± 0.152 with the dead-out weeks filtered on the cluster table | exact, but see the note below |
+| week 4 vs after week 4, Bonferroni p = 0.36 | 0.36 with the original notebook's filter; 7e-06 with the dead-out weeks filtered on the cluster table | exact, but see the note below |
 | p < 0.05 for 7,746 of 7,765 | 7,746 / 7,765 | exact |
 | p < 0.05 for 644 of 644 (nest) | 644 / 644 | exact |
-| nest metric 0.849 ± 0.097 | 0.849 ± 0.097 | exact |
+| nest metric 0.849 ± 0.097 "across all contents and time points" | 0.849 ± 0.097 for the first 10 weeks; 0.846 ± 0.099 over all weeks | exact for the first 10 weeks |
+| same-content neighbours 51.5% ± 19.9% | 51.5% ± 19.9% | exact |
+| neighbours: pollen–nectar 18.4% ± 13.3%, nectar–pollen 10.6% ± 11.1%, nectar–pupae 10.6% ± 10.7%, honey–nectar 19.2% ± 13.6% | 18.4 ± 13.3 / 10.6 ± 11.1 / 10.6 ± 10.7 / 19.2 ± 13.6 | exact |
+| same content the following week 49.0% ± 9.6% (excluding eggs and larvae) | 49.0% ± 9.6% | exact |
+| transitions: pollen→larvae 9.2% ± 14.9%, pollen→nectar 12.3% ± 16.5%, nectar→honey 7.8% ± 12.6%, nectar→pollen 8.8% ± 11.3%, honey→nectar 15.3% ± 16.8% | 9.2 ± 14.9 / 12.3 ± 16.5 / 7.8 ± 12.6 / 8.8 ± 11.3 / 15.3 ± 16.8 | exact |
 
 **Note on "after week 4":** the original notebook's cell selects
 `week > 4` rows of the cluster table and combines that with
@@ -90,6 +97,11 @@ week-4-vs-later Welch test and the pairwise weekly comparison in the same
 notebook section use the same filter (t = 2.34, p = 0.020 as in the
 notebook; t = 5.11, p < 0.001 with the filter on the cluster table).
 Weeks 5–10 alone give 0.784 ± 0.147 (`celllevel.cluster_metric_stats`).
+With the filter on the cluster table, the weekly means do not level off
+after week 4: they fall from 0.80 to about 0.69–0.72 in weeks 18–24 and
+return to about 0.80 by week 30, and week 4 differs from 8 of the 16
+later weeks in the Bonferroni-corrected pairwise comparison
+(`descriptive.weekly_cluster_metric_pairwise`).
 
 ### Figure 3 (polarization across the nest, control colonies)
 
@@ -112,6 +124,12 @@ and the same cells then print 92.1% ± 6.7% and 54.0% ± 9.5%.
 | class spectrum (of nest): nectar 10.6% ± 5.0%, pollen 11.0% ± 4.9%, brood 18.9% ± 7.7%, empty 20.4% ± 5.9%; generalists 39.1% ± 3.9% | 10.6 ± 5.0 / 11.0 ± 4.9 / 18.9 ± 7.7 / 20.4 ± 5.9 / 39.1 ± 3.9 | exact |
 | comb classes: pollen 16.7% ± 8.2%, brood 32.5% ± 9.6% | 16.7% ± 8.2%, 32.5% ± 9.6% | exact |
 | comb classes: 56.7% ± 17.0% specialized, nectar 17.5% ± 5.0%, empty 13.3% ± 5.8% | 58.3% ± 20.3%, 22.5% ± 12.6%, 15.0% ± 7.1% (original notebook's cells) | **not reproduced** — gap 5 |
+| generalist combs 43.3% ± 18.6% | 41.7% ± 22.3% (all six colonies, sample SD) | **not reproduced** — gap 5 |
+
+The paper's 56.7% ± 17.0% and 43.3% ± 18.6% are complements, so their
+spread should be equal; 17.0 = 18.6 × √(5/6), i.e. a population SD
+(`numpy.std`) and a sample SD of the same six values. Per-colony values
+with that mean and spread do not come out of the released pipeline.
 
 ### Figure 5 (shuffled vs control)
 
@@ -125,6 +143,7 @@ and the same cells then print 92.1% ± 6.7% and 54.0% ± 9.5%.
 | 88.9% higher egg failure, 13.3% higher larval failure | 88.9% / 13.3% | exact |
 | fluctuation 32.7% ± 3.1% vs 46.9% ± 1.2%; difference 14% ± 5.1% | medians 32.7 / 47.0; difference about 14.1, 95% interval about 8.6 to 19.2 (comparative bootstrap; varies slightly between runs) | reproduced within bootstrap jitter |
 | 55.9% fewer specialized combs (shuffled) | 34 → 15 specialists = 55.9% | exact (see note) |
+| binomial test p < 0.01 | 0.009 (15 of 49 specialist combs in shuffled nests) | consistent |
 
 **Note on the failure counts:** the paper's absolute numbers are the
 per-colony totals of failed transitions summed over the nine weekly

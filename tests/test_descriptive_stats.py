@@ -50,6 +50,15 @@ def test_seasonality_stats(tabs):
     assert pooled["drone_comb_cells"] == 45642
 
 
+def test_fall_drone_comb_use(tabs):
+    """Drone comb holds almost no brood or pollen during the fall flow."""
+    df = tabs["df_mergedinsp"]
+    fall = df[(df["treatment"] == "DD") & (df["true_week"] >= 23)]
+    assert int(fall["totaldronecomb"].sum()) == 192618
+    assert int(fall["drone_allbrood"].sum()) == 366
+    assert int(fall["drone_pollen"].sum()) == 453
+
+
 # --------------------------------------------------------------------------
 # Cell level
 # --------------------------------------------------------------------------
@@ -73,8 +82,13 @@ def test_neighbour_stats(tabs):
     assert len(pairs) == 6 * 7
     assert pairs.at[("eggs", "empty_comb"), "mean"] == pytest.approx(
         40.7, abs=0.05)
-    assert pairs.at[("honey", "nectar"), "mean"] == pytest.approx(
-        19.2, abs=0.05)
+    # secondary relationships quoted in the paper
+    for pair, mean, sd in ((("pollen", "nectar"), 18.4, 13.3),
+                           (("nectar", "pollen"), 10.6, 11.1),
+                           (("nectar", "pupae"), 10.6, 10.7),
+                           (("honey", "nectar"), 19.2, 13.6)):
+        assert pairs.at[pair, "mean"] == pytest.approx(mean, abs=0.05), pair
+        assert pairs.at[pair, "sd"] == pytest.approx(sd, abs=0.05), pair
 
 
 def test_transition_stats(tabs):
@@ -94,6 +108,14 @@ def test_transition_stats(tabs):
     assert pairs.at[("eggs", "pupae"), "mean"] == pytest.approx(51.7, abs=0.05)
     assert pairs.at[("larvae", "pupae"), "mean"] == pytest.approx(
         79.0, abs=0.05)
+    # secondary transitions quoted in the paper
+    for pair, mean, sd in ((("pollen", "larvae"), 9.2, 14.9),
+                           (("pollen", "nectar"), 12.3, 16.5),
+                           (("nectar", "honey"), 7.8, 12.6),
+                           (("nectar", "pollen"), 8.8, 11.3),
+                           (("honey", "nectar"), 15.3, 16.8)):
+        assert pairs.at[pair, "mean"] == pytest.approx(mean, abs=0.05), pair
+        assert pairs.at[pair, "sd"] == pytest.approx(sd, abs=0.05), pair
 
 
 def test_cluster_metric_summary(tabs):
@@ -142,6 +164,20 @@ def test_week4_vs_later(tabs):
     assert res["p"] == pytest.approx(0.020, abs=0.0005)
     assert res["n_comparisons"] == 18
     assert res["p_bonferroni"] == pytest.approx(0.356, abs=0.0005)
+
+
+def test_weekly_trend_with_own_table_filter(tabs):
+    """With dead-out weeks filtered on the cluster table, the metric keeps
+    falling after week 4 and recovers late in the season."""
+    weekly, pairwise = descriptive.weekly_cluster_metric_pairwise(
+        tabs["df_nearestdist"])
+    means = weekly.set_index("true_week")["mean"]
+    assert means[4] == pytest.approx(0.801, abs=0.0005)
+    assert means[20] == pytest.approx(0.692, abs=0.0005)
+    assert means[30] == pytest.approx(0.802, abs=0.0005)
+    later = pairwise[pairwise["reference_week"] == 4]
+    assert len(later) == 16
+    assert int(later["reject"].sum()) == 8
 
 
 def test_weekly_cluster_metric_pairwise(tabs):
